@@ -33,7 +33,7 @@ public class CarroController {
     }
 
     @PostMapping
-    public ResponseEntity<?> salvar(@Valid @RequestBody CarroRequestDto dto) {
+    public ResponseEntity<Carro> salvar(@Valid @RequestBody CarroRequestDto dto) {
         var carro = CarroMapper.paraEntidade(dto);
         var carroSalvo = carroRepository.save(carro);
 
@@ -43,11 +43,11 @@ public class CarroController {
                 .buildAndExpand(carroSalvo.getId())
                 .toUri();
 
-        return ResponseEntity.created(uriLocation).build();
+        return ResponseEntity.created(uriLocation).body(carroSalvo);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @Valid @RequestBody CarroRequestDto dto) {
+    public ResponseEntity<Void> atualizar(@PathVariable Long id, @Valid @RequestBody CarroRequestDto dto) {
         encontrarCarro(id);
 
         var carro = CarroMapper.paraEntidade(dto);
@@ -58,7 +58,7 @@ public class CarroController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletarPorId(@PathVariable Long id) {
+    public ResponseEntity<Void> deletarPorId(@PathVariable Long id) {
         carroRepository.findById(id).ifPresent(carroRepository::delete);
         return ResponseEntity.noContent().build();
     }
