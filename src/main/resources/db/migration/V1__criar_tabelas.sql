@@ -1,0 +1,8 @@
+CREATE TABLE carros (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    ano_fabricacao INTEGER NOT NULL,
+    ano_modelo INTEGER NOT NULL,
+    motorizacao VARCHAR(50) NOT NULL
+);
